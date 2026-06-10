@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تدقيق متجر وثّاب - عرض النتائج والحلول التفاعلية</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header & Progress Indicator -->
+    <header>
+        <div class="logo-container">
+            <div class="logo-icon">W</div>
+            <div class="logo-text">وثّاب <span>Audit</span></div>
+        </div>
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill" style="width: 14.28%;"></div>
+            </div>
+            <div class="progress-text" id="progress-text">1 / 7</div>
+        </div>
+        <div class="badge-version">v1.0.0</div>
+    </header>
+
+    <!-- Main Presentation slides -->
+    <main>
+        <div class="slides-wrapper">
+
+            <!-- Slide 1: Welcome Splash -->
+            <section class="slide active" id="slide-1">
+                <div class="splash-layout">
+                    <span class="splash-badge">تحليل الأمان وتجربة المستخدم 🛡️</span>
+                    <h1 class="splash-title">عرض نتائج تدقيق <span>متجر وثّاب</span></h1>
+                    <p class="splash-desc">
+                        دراسة برمجية وتصميمية مفصلة لحاسبة نقاط Call of Duty والعيوب الأمنية وتجربة المستخدم المكتشفة في الموقع، مع استعراض للحلول والنماذج التفاعلية البديلة.
+                    </p>
+                    <button class="btn-primary" id="start-presentation-btn">
+                        ابدأ العرض التقديمي <span class="arrow">←</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Slide 2: Audit Scope -->
+            <section class="slide" id="slide-2">
+                <div class="slide-grid">
+                    <div class="slide-content">
+                        <div class="audit-section-tag tag-general">نطاق الفحص</div>
+                        <h2>مجالات <span>التدقيق والتقييم</span></h2>
+                        <p class="slide-subtitle">
+                            شمل الفحص أربعة محاور أساسية لضمان الأمان الفائق وتوفير أفضل تجربة استخدام لعملائكم في متجر وثّاب.
+                        </p>
+                    </div>
+                    <div class="category-grid">
+                        <div class="category-card">
+                            <div class="category-card-header">
+                                <div class="category-badge-icon" style="background: rgba(255, 77, 77, 0.1); color: var(--color-danger);">🛡️</div>
+                                <h3>الأمان والحماية</h3>
+                            </div>
+                            <p>كشف الثغرات الأمنية الحرجة في الكود الأمامي وحماية قاعدة بيانات العمليات.</p>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-card-header">
+                                <div class="category-badge-icon" style="background: rgba(245, 166, 35, 0.1); color: var(--color-gold);">🎨</div>
+                                <h3>تجربة المستخدم UI/UX</h3>
+                            </div>
+                            <p>تحسين متعة الاستخدام وسلاسة الحاسبة والتجاوب مع مختلف الأجهزة.</p>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-card-header">
+                                <div class="category-badge-icon" style="background: rgba(0, 176, 255, 0.1); color: var(--color-info);">🔍</div>
+                                <h3>تحسين محركات البحث</h3>
+                            </div>
+                            <p>ضبط هيكلية الصفحات لضمان سهولة الأرشفة والظهور في نتائج البحث الأولى.</p>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-card-header">
+                                <div class="category-badge-icon" style="background: rgba(0, 230, 118, 0.1); color: var(--color-success);">♿</div>
+                                <h3>إمكانية الوصول</h3>
+                            </div>
+                            <p>تسهيل القراءة وتصفح الموقع لجميع الفئات ومعايير تباين الألوان وقارئات الشاشة.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 3: Security Vulnerabilities -->
+            <section class="slide" id="slide-3">
+                <div class="slide-grid">
+                    <div class="slide-content">
+                        <div class="audit-section-tag tag-security">أمان وحماية (ثغرة حرجة)</div>
+                        <h2>ثغرات أمنية <span>تهدد حماية البيانات</span></h2>
+                        <p class="slide-subtitle">
+                            تضمين رموز التحقق المباشر في الواجهة الأمامية دون التحقق منها في السيرفر يسهل تخطي الصلاحيات.
+                        </p>
+                        <ul class="audit-list">
+                            <li class="audit-item">
+                                <div class="audit-icon icon-danger">🚨</div>
+                                <div class="audit-details">
+                                    <h4>رموز تحكم مكشوفة (Hardcoded Tokens)</h4>
+                                    <p>رموز الموظفين والمالك <code>OWNER_TOK</code> و <code>STAFF_TOK</code> مكشوفة مباشرة في ملفات Javascript العامة مما يسمح لأي شخص برؤيتها.</p>
+                                </div>
+                            </li>
+                            <li class="audit-item">
+                                <div class="audit-icon icon-danger">🚨</div>
+                                <div class="audit-details">
+                                    <h4>تخطي لوحة التحكم سهل (LocalStorage Bypass)</h4>
+                                    <p>يتم التحقق من الدخول للوحة التحكم من خلال localStorage فقط، مما يتيح لأي مستخدم عادي تخطي التحقق بتعديل بسيط.</p>
+                                </div>
+                            </li>
+                        </ul>
+                        <button class="security-exploit-trigger" id="simulate-exploit-btn">
+                            محاكاة استغلال ثغرة الكشف عن الرموز 🛠️
+                        </button>
+                        <div class="exploit-result" id="exploit-result-box">
+                            <strong>[تم الاختراق بنجاح! 🔓]</strong> تم استخراج الرموز المكشوفة: <br>
+                            <code>OWNER_TOK = "wathab_owner_sec_991823"</code><br>
+                            تم حقن الرمز في LocalStorage لفتح صلاحيات المالك تلقائياً!
+                        </div>
+                    </div>
+                    <div class="glass-card security-alert-card">
+                        <div class="code-header">مقتطف من كود المتجر المكشوف</div>
+                        <pre class="code-box"><code><span class="code-comment">// app.js (مكشوف للجميع في المتصفح)</span>
+<span class="code-keyword">const</span> <span class="code-variable">OWNER_TOK</span> = <span class="code-string">"wathab_owner_sec_991823"</span>;
+<span class="code-keyword">const</span> <span class="code-variable">STAFF_TOK</span> = <span class="code-string">"wathab_staff_sec_109283"</span>;
+
+<span class="code-keyword">function</span> <span class="code-function">checkAccess</span>() {
+    <span class="code-keyword">if</span> (localStorage.<span class="code-function">getItem</span>(<span class="code-string">"token"</span>) === <span class="code-variable">OWNER_TOK</span>) {
+        <span class="code-function">showAdminPanel</span>(); <span class="code-comment">// يمكن تخطيه بسهولة بالكونسول</span>
+    }
+}</code></pre>
+                        <div class="highlight-box">
+                            <strong>⚠️ الحل المقترح:</strong> نقل رموز التحقق وكافة صلاحيات لوحة التحكم إلى خادم معزول (Serverless Functions) بدلاً من معالجتها بالمتصفح.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 4: UI/UX Flaws -->
+            <section class="slide" id="slide-4">
+                <div class="slide-grid">
+                    <div class="slide-content">
+                        <div class="audit-section-tag tag-ux">واجهة وتجربة المستخدم (عالي)</div>
+                        <h2>عيوب تعيق <span>شراء العملاء وتجربتهم</span></h2>
+                        <p class="slide-subtitle">
+                            أعطال في حاسبات الألعاب الأخرى وحجم الأزرار يعيق إتمام الطلبات بيسر وسهولة.
+                        </p>
+                        <ul class="audit-list">
+                            <li class="audit-item">
+                                <div class="audit-icon icon-warning">⚠️</div>
+                                <div class="audit-details">
+                                    <h4>أقسام وحاسبات معطلة</h4>
+                                    <p>أقسام PUBG Mobile و Free Fire لا تعمل نهائياً وتعرض صفحة بيضاء أو أزراراً معطلة، مما يربك العميل ويضيع فرص المبيعات للألعاب الأخرى.</p>
+                                </div>
+                            </li>
+                            <li class="audit-item">
+                                <div class="audit-icon icon-warning">⚠️</div>
+                                <div class="audit-details">
+                                    <h4>أزرار اختيار ضيقة للهواتف</h4>
+                                    <p>تصميم شبكة السحبات (10 أزرار متراصة 5×2) على شاشات الجوال الصغيرة (مثل شاشات 320px) يجعل مساحة الضغط صغيرة جداً ومربكة للعملاء.</p>
+                                </div>
+                            </li>
+                            <li class="audit-item">
+                                <div class="audit-icon icon-warning">⚠️</div>
+                                <div class="audit-details">
+                                    <h4>رابط واتساب غير تفاعلي</h4>
+                                    <p>الزر الحالي يوجه العميل إلى محادثة واتساب فارغة دون ملء تفاصيل الطلب بشكل تلقائي، مما يجبر العميل على كتابة تفاصيل طلبه يدوياً.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="glass-card ux-alert-card">
+                        <div class="code-header" style="background: rgba(245, 166, 35, 0.1); color: var(--color-gold);">مقارنة واجهة الجوال</div>
+                        
+                        <!-- Mini visual representation of the issue -->
+                        <div style="margin-top: 15px; display: flex; flex-direction: column; gap: 15px;">
+                            <div style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 8px; border: 1px solid rgba(255,77,77,0.2);">
+                                <span style="color: var(--color-danger); font-size: 0.85rem; font-weight: bold; display: block; margin-bottom: 8px;">❌ شبكة الأزرار الحالية (صعبة باللمس):</span>
+                                <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; max-width: 280px; margin: 0 auto;">
+                                    <div style="background: #1f2833; padding: 6px; font-size: 0.75rem; text-align: center; border-radius: 4px; border: 1px solid rgba(255,255,255,0.05);">1</div>
+                                    <div style="background: #1f2833; padding: 6px; font-size: 0.75rem; text-align: center; border-radius: 4px; border: 1px solid rgba(255,255,255,0.05);">2</div>
+                                    <div style="background: #1f2833; padding: 6px; font-size: 0.75rem; text-align: center; border-radius: 4px; border: 1px solid rgba(255,255,255,0.05);">3</div>
+                                    <div style="background: #1f2833; padding: 6px; font-size: 0.75rem; text-align: center; border-radius: 4px; border: 1px solid rgba(255,255,255,0.05);">4</div>
+                                    <div style="background: #1f2833; padding: 6px; font-size: 0.75rem; text-align: center; border-radius: 4px; border: 1px solid rgba(255,255,255,0.05);">5</div>
+                                    <div style="background: #1f2833; padding: 6px; font-size: 0.75rem; text-align: center; border-radius: 4px; border: 1px solid rgba(255,255,255,0.05);">6</div>
+                                    <div style="background: #1f2833; padding: 6px; font-size: 0.75rem; text-align: center; border-radius: 4px; border: 1px solid rgba(255,255,255,0.05);">7</div>
+                                    <div style="background: #1f2833; padding: 6px; font-size: 0.75rem; text-align: center; border-radius: 4px; border: 1px solid rgba(255,255,255,0.05);">8</div>
+                                    <div style="background: #1f2833; padding: 6px; font-size: 0.75rem; text-align: center; border-radius: 4px; border: 1px solid rgba(255,255,255,0.05);">9</div>
+                                    <div style="background: #1f2833; padding: 6px; font-size: 0.75rem; text-align: center; border-radius: 4px; border: 1px solid rgba(255,255,255,0.05);">10</div>
+                                </div>
+                            </div>
+                            
+                            <div style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 8px; border: 1px solid rgba(0,230,118,0.2);">
+                                <span style="color: var(--color-success); font-size: 0.85rem; font-weight: bold; display: block; margin-bottom: 8px;">✔️ شريط السحب المقترح (سلس ومناسب للجوال):</span>
+                                <div style="display: flex; align-items: center; gap: 10px; max-width: 280px; margin: 0 auto;">
+                                    <span style="font-size: 0.75rem;">1</span>
+                                    <div style="flex-grow: 1; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; position: relative;">
+                                        <div style="width: 60%; height: 100%; background: var(--color-gold); border-radius: 3px;"></div>
+                                        <div style="width: 16px; height: 16px; background: var(--color-gold); border-radius: 50%; position: absolute; left: 60%; top: -5px; box-shadow: 0 0 8px var(--color-gold);"></div>
+                                    </div>
+                                    <span style="font-size: 0.75rem;">10</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 5: SEO & Accessibility -->
+            <section class="slide" id="slide-5">
+                <div class="slide-grid">
+                    <div class="slide-content">
+                        <div class="audit-section-tag tag-seo">تحسين محركات البحث وإمكانية الوصول</div>
+                        <h2>بنية الموقع <span>وضعف الأرشفة والوصول</span></h2>
+                        <p class="slide-subtitle">
+                            الممارسات الحالية تعتمد على تنسيق المظهر دون الاهتمام بهيكلية الكود التي تعتمد عليها محركات البحث.
+                        </p>
+                        <ul class="audit-list">
+                            <li class="audit-item">
+                                <div class="audit-icon icon-warning">⚠️</div>
+                                <div class="audit-details">
+                                    <h4>غياب وسوم العناوين القياسية (H1-H6)</h4>
+                                    <p>الموقع يستعمل وسوم <code>&lt;div&gt;</code> عادية منسقة بخصائص CSS لعرض العناوين بدلاً من استخدام وسوم <code>&lt;h1&gt;</code> أو <code>&lt;h2&gt;</code>، مما يجعل محركات البحث وقارئات الشاشة تفقد هيكل المحتوى.</p>
+                                </div>
+                            </li>
+                            <li class="audit-item">
+                                <div class="audit-icon icon-warning">⚠️</div>
+                                <div class="audit-details">
+                                    <h4>غياب وسوم الميتا ووصف الصفحة (SEO Meta)</h4>
+                                    <p>يخلو الموقع تماماً من وسوم الوصف <code>meta description</code> ووسوم المشاركة الاجتماعية (Open Graph) مثل <code>og:title</code>، مما يؤثر سلباً على الترتيب وظهور الرابط عند إرساله للعملاء.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="glass-card seo-alert-card">
+                        <div class="code-header" style="background: rgba(0, 176, 255, 0.1); color: var(--color-info);">تصحيح كود الهيكل البرمجي</div>
+                        <pre class="code-box"><code><span class="code-comment">&lt;!-- الكود الحالي (سيء لمحركات البحث) --&gt;</span>
+&lt;<span class="code-keyword">div</span> <span class="code-variable">class</span>=<span class="code-string">"col-title"</span>&gt;حاسبة السحبات&lt;/<span class="code-keyword">div</span>&gt;
+
+<span class="code-comment">&lt;!-- الكود المقترح (صحيح ومثالي) --&gt;</span>
+&lt;<span class="code-keyword">h1</span>&gt;حاسبة السحبات لمتجر وثّاب&lt;/<span class="code-keyword">h1</span>&gt;
+&lt;<span class="code-keyword">meta</span> <span class="code-variable">name</span>=<span class="code-string">"description"</span> <span class="code-variable">content</span>=<span class="code-string">"احسب تكلفة سحبات Call of Duty Mobile..."</span>&gt;</code></pre>
+                        <div class="highlight-box" style="color: var(--color-info); background: rgba(0, 176, 255, 0.05); border-color: rgba(0, 176, 255, 0.2);">
+                            <strong>💡 معلومة:</strong> إضافة الهيكلية الصحيحة ترفع احتمالية ظهور المتجر في الكلمات البحثية مثل "شحن كود موبايل" بنسبة تزيد عن 40%.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 6: Interactive Mockups -->
+            <section class="slide" id="slide-6">
+                <div class="slide-grid">
+                    <div class="slide-content">
+                        <div class="audit-section-tag tag-ux">النماذج التفاعلية والحلول المقترحة</div>
+                        <h2>تجربة تفاعلية <span>للحلول الجديدة</span></h2>
+                        <p class="slide-subtitle">
+                            نماذج حية لكيفية تبسيط الاختيار للجوال وتسهيل الطلب المباشر عبر الواتساب.
+                        </p>
+                        
+                        <!-- Touch Slider Mockup -->
+                        <div class="slider-container">
+                            <h4 style="margin-bottom: 10px;">1. شريط تحديد السحبات المتجاوب (Touch Slider)</h4>
+                            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px;">
+                                <span style="font-size: 0.9rem; color: var(--color-gold); font-weight: bold;" id="slider-current-val">عدد السحبات: 1 سحبة</span>
+                            </div>
+                            <input type="range" class="custom-range-slider" id="draws-range" min="1" max="10" value="1">
+                            <div class="draws-values-grid" id="draws-values-grid">
+                                <div class="draws-value-node active" data-val="1">1</div>
+                                <div class="draws-value-node" data-val="2">2</div>
+                                <div class="draws-value-node" data-val="3">3</div>
+                                <div class="draws-value-node" data-val="4">4</div>
+                                <div class="draws-value-node" data-val="5">5</div>
+                                <div class="draws-value-node" data-val="6">6</div>
+                                <div class="draws-value-node" data-val="7">7</div>
+                                <div class="draws-value-node" data-val="8">8</div>
+                                <div class="draws-value-node" data-val="9">9</div>
+                                <div class="draws-value-node" data-val="10">10</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- WhatsApp generator Mockup -->
+                    <div class="demo-container">
+                        <div class="demo-title">📱 2. مولد رسائل طلب الواتساب التلقائي</div>
+                        <div class="demo-form">
+                            <div class="form-group">
+                                <label for="game-select">اختر اللعبة:</label>
+                                <select class="form-input" id="game-select">
+                                    <option value="Call of Duty Mobile">Call of Duty Mobile ⚔️</option>
+                                    <option value="PUBG Mobile">PUBG Mobile 🪂</option>
+                                    <option value="Free Fire">Free Fire 🔥</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="region-select">المنطقة / الحساب:</label>
+                                <select class="form-input" id="region-select">
+                                    <option value="الحساب نشط (أساسي)">الحساب نشط (أساسي)</option>
+                                    <option value="حساب هندي (تخفيض)">حساب هندي (تخفيض)</option>
+                                    <option value="حساب أوروبي (عادي)">حساب أوروبي (عادي)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="pack-select">فئة الشحن / عدد النقاط:</label>
+                                <select class="form-input" id="pack-select">
+                                    <option value="80 CP" data-price="4.5">80 CP (4.5 ر.س)</option>
+                                    <option value="420 CP" data-price="22">420 CP (22 ر.س)</option>
+                                    <option value="880 CP" data-price="44" selected>880 CP (44 ر.س)</option>
+                                    <option value="2400 CP" data-price="110">2,400 CP (110 ر.س)</option>
+                                    <option value="5000 CP" data-price="210">5,000 CP (210 ر.س)</option>
+                                    <option value="10000 CP" data-price="390">10,000 CP (390 ر.س)</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="whatsapp-preview-box">
+                            <div class="whatsapp-bubble">
+                                <div id="whatsapp-message-text">أهلاً متجر وثّاب، أود طلب شحن:
+اللعبة: Call of Duty Mobile
+المنطقة: الحساب نشط (أساسي)
+الفئة: 880 CP
+السعر الإجمالي: 44 ر.س
+عدد السحبات المحدد: 1 سحبة</div>
+                                <span class="whatsapp-time" id="whatsapp-time">10:00 ص</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 7: Roadmap -->
+            <section class="slide" id="slide-7">
+                <div class="slide-grid">
+                    <div class="slide-content">
+                        <div class="audit-section-tag tag-general">خطة التوصيات</div>
+                        <h2>خارطة طريق <span>الإصلاح والتنفيذ</span></h2>
+                        <p class="slide-subtitle">
+                            خطوات محددة لمعالجة المشاكل وتأمين موقع متجر وثّاب لضمان مبيعات مستقرة وتجربة عملاء مريحة.
+                        </p>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="roadmap-timeline">
+                            <div class="roadmap-item high">
+                                <span class="roadmap-badge badge-high">أولوية قصوى</span>
+                                <div class="roadmap-details">
+                                    <h5>عزل كود التحقق والأكواد السرية</h5>
+                                    <p>سحب رموز <code>OWNER_TOK</code> من ملفات الواجهة الأمامية تماماً ونقلها للتحقق في خادم مخفي (Serverless Function) لحماية البيانات الحساسة.</p>
+                                </div>
+                            </div>
+                            <div class="roadmap-item medium" style="margin-top: 15px;">
+                                <span class="roadmap-badge badge-medium">أولوية متوسطة</span>
+                                <div class="roadmap-details">
+                                    <h5>إعادة بناء وتفعيل حاسبات الألعاب الأخرى</h5>
+                                    <p>برمجة حاسبة PUBG Mobile و Free Fire وتفعيل أزرارهما المعطلة لتقديم تجربة متكاملة واستعادة مبيعات الألعاب الأخرى بالمتجر.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="roadmap-timeline">
+                            <div class="roadmap-item medium">
+                                <span class="roadmap-badge badge-medium">أولوية متوسطة</span>
+                                <div class="roadmap-details">
+                                    <h5>تحديث الواجهة بشريط التحديد اللمسي</h5>
+                                    <p>استبدال شبكة الأزرار العشرة الصغيرة بشريط السحب التفاعلي على الجوال لضمان سهولة الاستخدام ودقة الضغط.</p>
+                                </div>
+                            </div>
+                            <div class="roadmap-item low" style="margin-top: 15px;">
+                                <span class="roadmap-badge badge-low">أولوية منخفضة</span>
+                                <div class="roadmap-details">
+                                    <h5>سد فجوات الـ SEO وإمكانية الوصول</h5>
+                                    <p>إضافة وسوم العناوين الهيكلية <code>&lt;h1&gt;</code> ووسوم الميتا وعناوين المشاركة لتهيئة المتجر لمحركات البحث.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer Controls -->
+    <footer>
+        <div class="slide-indicators" id="slide-indicators">
+            <div class="indicator active" data-slide="1"></div>
+            <div class="indicator" data-slide="2"></div>
+            <div class="indicator" data-slide="3"></div>
+            <div class="indicator" data-slide="4"></div>
+            <div class="indicator" data-slide="5"></div>
+            <div class="indicator" data-slide="6"></div>
+            <div class="indicator" data-slide="7"></div>
+        </div>
+        <div class="nav-buttons">
+            <button class="btn-nav" id="prev-btn" disabled>→</button>
+            <button class="btn-nav" id="next-btn">←</button>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
